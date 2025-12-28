@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-macos-bg text-macos-text;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-macos-surface backdrop-blur-macos rounded-macos border border-white/10;
+  }
+
+  .macos-button {
+    @apply px-4 py-2 rounded-lg bg-macos-accent hover:bg-opacity-80
+           transition-all duration-200 font-medium text-sm;
+  }
+
+  .macos-button-secondary {
+    @apply px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20
+           transition-all duration-200 font-medium text-sm;
+  }
+
+  .timeline {
+    @apply relative w-full h-20 bg-black/50 rounded-lg overflow-hidden;
+  }
+
+  .timeline-handle {
+    @apply absolute top-0 bottom-0 w-2 bg-macos-yellow cursor-ew-resize
+           hover:w-3 transition-all duration-100;
+  }
+
+  .timeline-scrubber {
+    @apply absolute top-0 bottom-0 w-0.5 bg-white cursor-pointer;
+  }
+
+  .timeline-ghost {
+    @apply absolute top-0 bottom-0 bg-black/70;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
